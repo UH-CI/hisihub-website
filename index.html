@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#123a32">
   <meta name="description" content="The Hawai'i Super Intelligence Hub is coming soon: a statewide place to explore SI and shape what comes next.">
   <title>Hawai'i SI Hub | Super Intelligence, shaped by Hawai'i</title>
+  <link rel="icon" type="image/png" href="hisihub-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
@@ -29,15 +30,19 @@
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; color: var(--ink); background: linear-gradient(180deg, #051015 0%, #42536d 48%, #0d1f2d 100%); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    main { color: #f8fafc; }
     a { color: inherit; }
     button, input { font: inherit; }
     button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
-    .topbar { position: relative; z-index: 5; background: var(--forest-deep); color: var(--white); }
-    .nav-wrap { width: min(1200px, calc(100% - 64px)); min-height: 78px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; font-size: 15px; font-weight: 700; letter-spacing: 0; }
-    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; color: var(--sun); font-size: 19px; line-height: 1; }
-    .brand small { display: block; margin-top: 2px; color: #bed0c6; font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+    .topbar { position: relative; z-index: 5; background: var(--white); color: var(--forest); }
+    .nav-wrap { width: min(1200px, calc(100% - 64px)); min-height: 96px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
+    .brand-logo { display: block; width: 70px; height: 70px; object-fit: contain; }
+    .brand-group { display: flex; align-items: center; gap: 16px; }
+    .nsf-logo-clearspace { display: block; flex: 0 0 auto; padding: 8px; }
+    .nsf-logo { display: block; width: 64px; height: 64px; object-fit: contain; }
+    .brand-divider { width: 1px; height: 44px; background: rgba(18,58,50,.35); }
     .nav-links { display: flex; align-items: center; gap: 32px; }
     .nav-links a { color: #e1e9e2; font-size: 13px; text-decoration: none; }
     .nav-links a:hover { color: var(--sun); }
@@ -120,9 +125,9 @@
     .principle h3 { margin-bottom: 8px; font-family: var(--serif); font-size: 24px; font-weight: 400; }
     .principle p { max-width: 310px; margin-bottom: 0; color: #5f7066; font-size: 13px; line-height: 1.7; }
 
-    footer { color: #d7e3da; background: var(--forest-deep); }
+    footer { color: var(--ink); background: var(--white); }
     .footer-inner { width: min(1200px, calc(100% - 64px)); min-height: 110px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .footer-inner p { margin: 0; color: #aebfb4; font-size: 11px; }
+    .footer-inner p { margin: 0; color: var(--muted); font-size: 11px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
     .footer-links a { color: #d7e3da; font-size: 11px; text-decoration: none; }
     .footer-links a:hover { color: var(--sun); }
@@ -131,11 +136,13 @@
 
     @media (max-width: 760px) {
       .nav-wrap, .hero-inner, .quickbar-inner, .section-inner, .footer-inner { width: min(100% - 40px, 600px); }
-      .nav-wrap { min-height: 68px; }
+      .nav-wrap { min-height: 96px; }
+      .brand-logo { width: 60px; height: 60px; }
+      .brand-group { gap: 8px; }
       .menu-toggle { display: block; }
-      .nav-links { position: absolute; top: 68px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 20px 18px; background: var(--forest-deep); }
+      .nav-links { position: absolute; top: 96px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 20px 18px; background: var(--white); }
       .nav-links.open { display: flex; flex-direction: column; }
-      .nav-links a { padding: 13px 0; border-top: 1px solid rgba(255,255,255,.12); }
+      .nav-links a { padding: 13px 0; border-top: 1px solid rgba(18,58,50,.12); }
       .nav-links .nav-cta { padding: 13px 0; border: 0; }
       .hero, .hero-inner { min-height: 570px; }
       .hero::before { inset: 0; opacity: .7; background-image: linear-gradient(90deg, rgba(18,58,50,.93), rgba(18,58,50,.38)), linear-gradient(0deg, rgba(11,41,36,.5), transparent), url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1100&q=80"); background-position: center, center, center; }
@@ -172,75 +179,138 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
 
-    .launch-nav-link { color: var(--sun); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+    .launch-nav-link { color: var(--forest); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
     .launch-hero, .launch-hero .hero-inner { min-height: 610px; }
     .launch-copy { width: min(710px, 100%); }
     .launch-copy h1 { max-width: 700px; font-size: 82px; line-height: 1.02; }
     .launch-copy > p:not(.eyebrow) { max-width: 540px; }
     .launch-status { display: inline-flex; align-items: center; gap: 9px; margin-top: 4px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.38); color: #f2e8c9; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .launch-status::before { width: 7px; height: 7px; border-radius: 50%; content: ""; background: var(--sun); }
-    .launch-about { padding: 57px 0 64px; background: var(--sun); }
-    .launch-about-inner { width: min(1200px, calc(100% - 64px)); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; }
-    .launch-about .eyebrow { margin-bottom: 12px; color: var(--forest); }
-    .launch-about h2 { max-width: 560px; margin-bottom: 0; color: var(--forest); font-family: var(--serif); font-size: 38px; font-weight: 400; line-height: 1.12; }
-    .launch-about p { max-width: 490px; margin: 0; color: #29463a; font-size: 14px; line-height: 1.8; }
-    .launch-footer .footer-inner { min-height: 90px; }
+    .contact { background: var(--white); }
+    .contact a { color: var(--forest); font-weight: 700; }
+    .launch-footer .footer-inner { min-height: 110px; }
     @media (max-width: 760px) {
       .launch-hero, .launch-hero .hero-inner { min-height: 590px; }
       .launch-copy { width: 100%; }
       .launch-copy h1 { max-width: 560px; font-size: 58px; }
-      .launch-about { padding: 42px 0; }
-      .launch-about-inner { width: min(100% - 40px, 600px); grid-template-columns: 1fr; gap: 18px; }
-      .launch-about h2 { font-size: 32px; }
       .launch-footer .footer-inner { min-height: 78px; }
     }
     @media (max-width: 380px) {
+      .brand-logo { width: 48px; height: 48px; }
       .launch-copy h1 { font-size: 49px; }
+    }
+
+    .hero { background: #0d1f2d; }
+    .launch-hero { padding: 40px 0; }
+    .hero::before {
+      inset: 0;
+      background-image: linear-gradient(115deg, rgba(5,16,21,.92), rgba(13,31,45,.48)), linear-gradient(0deg, #0d1f2d 0%, transparent 58%), url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=85");
+      background-position: center, center, center 58%;
+      background-size: cover;
+    }
+    .hero::after {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      content: "";
+      background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: .2;
+      pointer-events: none;
+    }
+    .hero-inner { z-index: 1; }
+    .launch-copy {
+      width: min(710px, 100%);
+      padding: 38px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 20px;
+      background: rgba(18,36,50,.78);
+      backdrop-filter: blur(12px);
+    }
+    .launch-copy .eyebrow, .contact .eyebrow { color: #b3995d; }
+    .launch-copy h1 {
+      font-family: var(--sans);
+      font-size: clamp(49px, 7vw, 78px);
+      font-weight: 800;
+      line-height: .96;
+      letter-spacing: -.045em;
+    }
+    .launch-copy > p:not(.eyebrow) { color: #d7e3ef; text-align: justify; }
+    .launch-status { border-color: rgba(255,255,255,.28); color: #f0f3f8; }
+    .launch-status::before { background: #346cc2; }
+    .hero-note span { background: #f189a7; }
+    .section.contact { padding: 28px 0; background: linear-gradient(180deg, #051015 0%, #42536d 48%, #0d1f2d 100%); }
+    .contact-message {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 24px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 18px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+    .contact-message p { margin: 0; color: #d7e3ef; font-size: 20px; line-height: 1.7; }
+    .contact .contact-button { min-height: 92px; flex-shrink: 0; padding: 0 34px; color: var(--forest-deep); font-size: 26px; }
+    .contact .contact-button:hover { color: var(--forest-deep); background: #ffda7b; }
+    @media (max-width: 760px) {
+      .launch-hero { padding: 28px 0; }
+      .section.contact { padding: 20px 0; }
+      .launch-copy { padding: 28px; }
+      .contact-message { padding: 20px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <nav class="nav-wrap" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Hawai'i Super Intelligence Hub home">
-        <span class="brand-mark" aria-hidden="true">SI</span>
-        <span>Hawai'i SI Hub<small>Super Intelligence</small></span>
-      </a>
+      <div class="brand-group">
+        <span class="nsf-logo-clearspace">
+          <img class="nsf-logo" src="NSF_Official_logo_Med_Res_600ppi.png" alt="U.S. National Science Foundation">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <a class="brand" href="#top" aria-label="Hawai'i Super Intelligence Hub home">
+          <img class="brand-logo" src="hisihub-logo.png" alt="">
+        </a>
+      </div>
       <a class="launch-nav-link" href="#about">Coming soon</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero launch-hero" aria-labelledby="hero-title">
+    <section class="hero launch-hero" id="about" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-copy launch-copy">
-          <p class="eyebrow">A statewide hub for Hawai'i</p>
-          <h1 id="hero-title">Super Intelligence, shaped by Hawai'i.</h1>
-          <p>A new space to explore Super Intelligence, its possibilities, and what it means for our islands and communities. We're bringing the statewide conversation together.</p>
+          <p class="eyebrow">A statewide initiative</p>
+          <h1 id="hero-title">Hawaii Super Intelligence Readiness Hub.</h1>
+          <p>Led by University of Hawaii System, with key partners including Hawaii Data Science Institute and statewide partners. The Hub uses a community-informed approach that emphasizes local needs and data sovereignty. Sector working groups in areas including agriculture, energy, health equity, water systems, and disaster mitigation, an SI-powered navigator, and innovation squads will help island communities build readiness and expand practical SI applications.</p>
           <span class="launch-status">Coming soon</span>
         </div>
-        <div class="hero-note"><span aria-hidden="true"></span>For every island. For everyone.</div>
       </div>
     </section>
 
-    <section class="launch-about" id="about" aria-labelledby="about-title">
-      <div class="launch-about-inner">
-        <div>
-          <p class="eyebrow">Hawai'i SI Hub</p>
-          <h2 id="about-title">A shared place to learn, connect, and look ahead.</h2>
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="section-inner">
+        <div class="contact-message">
+          <p id="contact-title">Want to learn more or partner with the Hub?</p>
+          <a class="button button-primary contact-button" href="mailto:hisihub@hawaii.edu">Contact Us</a>
         </div>
-        <p>We are building a statewide hub for Super Intelligence (SI): a place for people across Hawai'i to learn, exchange perspectives, and help shape what comes next. The hub is on its way.</p>
       </div>
     </section>
+
   </main>
 
   <footer class="launch-footer">
     <div class="footer-inner">
-      <a class="brand" href="#top" aria-label="Hawai'i Super Intelligence Hub home">
-        <span class="brand-mark" aria-hidden="true">SI</span>
-        <span>Hawai'i SI Hub<small>Super Intelligence</small></span>
-      </a>
-      <p>A statewide conversation is taking shape.</p>
+      <div class="brand-group">
+        <span class="nsf-logo-clearspace">
+          <img class="nsf-logo" src="NSF_Official_logo_Med_Res_600ppi.png" alt="U.S. National Science Foundation">
+        </span>
+      </div>
+      <p>Funded by the National Science Foundation Award #263233</p>
     </div>
   </footer>
 </body>
